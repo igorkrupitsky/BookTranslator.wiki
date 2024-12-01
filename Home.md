@@ -14,7 +14,22 @@ The Report button will create an HTML document you can email to someone to revie
 
 Creating a Text document out of PDF can be vary time consuming. I am planning to create another project that would do so by using OpenAI Vision API.  For now the best way is to upload your PDF file to Google Drive.  Google will automatically OCR it for you.  Next use [AutoHotkey](https://www.autohotkey.com/)  convert the PDF to text so that each paragraph is a line of text.  For example, by using this AutoHotkey code below you can highlight a  paragraph in PDF file and press Windows Key.  AutoHotkey will append the text to your Text file.
 
-
+```autohotkey
+#Persistent
+#SingleInstance Force
+; Define the hotkey Ctrl + Shift + C
+~LWin::
+    Clipboard := ""
+    Send, ^c
+    ClipWait, 4
+    selectedText := Clipboard
+    StringReplace, selectedText, selectedText, `r`n, %A_Space%, All
+    StringReplace, selectedText, selectedText, `n, %A_Space%, All
+    StringReplace, selectedText, selectedText, `t, %A_Space%, All
+    filePath := "C:\Audio\Test.txt"
+    FileAppend, %selectedText%`r`n, %filePath%, UTF-8
+return
+```
 
 First you need to get the  AI API Key from Open AI, Anthropic or both.
 
